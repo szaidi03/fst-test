@@ -1,0 +1,31 @@
+{
+  "name": "cdc-demo-test",
+  "version": "1.0.0",
+  "description": "CDC Demo Test - Survey Management System by Assyst Inc",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "start:frontend": "cd frontend && npm start",
+    "start:backend": "cd backend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "test:frontend": "cd frontend && npm test",
+    "test:backend": "cd backend && npm test",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install"
+  },
+  "keywords": [
+    "survey",
+    "management",
+    "angular",
+    "express",
+    "typescript",
+    "postgresql"
+  ],
+  "author": "Assyst Inc",
+  "license": "ISC"
+}
