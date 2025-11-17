@@ -1,0 +1,14 @@
+node_modules
+dist
+.angular
+.vscode
+.idea
+npm-debug.log
+.git
+.gitignore
+README.md
+*.md
+e2e
+coverage
+.editorconfig
+karma.conf.js

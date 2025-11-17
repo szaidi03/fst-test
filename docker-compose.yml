@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: cdc-survey-db
+    restart: always
+    environment:
+      POSTGRES_DB: cdc_survey_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - cdc-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d cdc_survey_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cdc-survey-backend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=user
+      - DB_PASSWORD=password
+      - DB_NAME=cdc_survey_db
+      - JWT_SECRET=cdc-demo-test-jwt-secret-key-2024
+      - JWT_EXPIRES_IN=1h
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - cdc-network
+    volumes:
+      - ./backend/src:/app/src
+      - /app/node_modules
+
+  # Frontend Application
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cdc-survey-frontend
+    restart: always
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - cdc-network
+
+volumes:
+  pg_data:
+    driver: local
+
+networks:
+  cdc-network:
+    driver: bridge
