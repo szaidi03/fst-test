@@ -3,6 +3,9 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import { AppDataSource } from './data-source';
+import authRoutes from './routes/auth.routes';
+import surveyRoutes from './routes/survey.routes';
+import responseRoutes from './routes/response.routes';
 
 dotenv.config();
 
@@ -13,6 +16,11 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// API Routes
+app.use('/auth', authRoutes);
+app.use('/surveys', surveyRoutes);
+app.use(responseRoutes);
 
 // Basic route
 app.get('/', (req, res) => {
