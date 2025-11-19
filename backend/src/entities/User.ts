@@ -1,4 +1,6 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from "typeorm";
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany } from "typeorm";
+import { Survey } from "./Survey";
+import { Response } from "./Response";
 
 @Entity("users")
 export class User {
@@ -20,10 +22,9 @@ export class User {
     @UpdateDateColumn()
     updatedAt!: Date;
 
-    // Future relations will be added here
-    // @OneToMany(() => Survey, survey => survey.user)
-    // surveys!: Survey[];
+    @OneToMany(() => Survey, survey => survey.user)
+    surveys!: Survey[];
 
-    // @OneToMany(() => Response, response => response.user)
-    // responses!: Response[];
+    @OneToMany(() => Response, response => response.user)
+    responses!: Response[];
 }
